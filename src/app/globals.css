@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Palette from the Flutter app's AppColors. Muted, open, closed and takeaway are
+   darker than the originals so their text meets WCAG AA contrast (4.5:1). */
+@theme {
+  --color-brand: #008751;
+  --color-gold: #ffd700;
+  --color-ink: #2c3e50;
+  --color-muted: #5f6c6d;
+  --color-line: #d5dbdb;
+  --color-surface: #f8f9fa;
+  --color-open: #1a7a43;
+  --color-closed: #c0392b;
+  --color-takeaway: #1f6fa5;
+  --color-star: #ffc107;
+  --font-sans: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-ink;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  header :focus-visible {
+    outline-color: var(--color-gold);
+  }
+}
+
+@layer components {
+  .button-primary {
+    @apply flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-3 font-semibold text-white hover:bg-brand/90;
+  }
+  .button-outline {
+    @apply flex items-center justify-center gap-2 rounded-lg border-2 border-brand bg-white px-4 py-3 font-semibold text-brand hover:bg-brand/5;
+  }
+}
